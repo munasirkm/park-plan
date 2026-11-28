@@ -2,5 +2,8 @@
   "name": "@park/api",
   "version": "0.0.0",
   "private": true,
-  "description": "Azure Functions API (Node v4 programming model) for parking requests"
+  "description": "Azure Functions API (Node v4 programming model) for parking requests",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
 }

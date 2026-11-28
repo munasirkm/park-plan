@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    // No package.json "type" field, so NodeNext emits CommonJS for the Functions host.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // Plain TypeScript only: no Node or React Native globals.
+    "types": []
+  },
+  "include": ["src"]
+}

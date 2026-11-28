@@ -1,0 +1,8 @@
+# Prettier also skips everything in .gitignore (node_modules, dist, coverage, .expo, ...).
+
+# Written by npm
+package-lock.json
+
+# Hand-written planning docs; keep their table layout as authored
+Implementation Plan.md
+Truck Parking Requests Product Specification.md
