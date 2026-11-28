@@ -1,10 +1,4 @@
 {
-  // Shared strictness settings, extended by every workspace.
-  //
-  // Module, target, lib and jsx settings are deliberately left out: the API and
-  // shared package compile for Node, while the Expo app extends
-  // ["expo/tsconfig.base", "../../tsconfig.base.json"], where later entries win.
-  // Setting module options here would override Expo's bundler settings.
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true,

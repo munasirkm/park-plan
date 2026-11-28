@@ -20,12 +20,8 @@ export default defineConfig(
 
   {
     rules: {
-      // No `any`. When one is genuinely unavoidable, disable the rule on that
-      // line and say why:
-      //   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- <reason>
       '@typescript-eslint/no-explicit-any': 'error',
 
-      // Every eslint-disable comment must carry a "-- reason" description.
       '@eslint-community/eslint-comments/require-description': [
         'error',
         { ignore: ['eslint-enable'] },
