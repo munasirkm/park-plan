@@ -1,3 +1,3 @@
-import { RequestListScreen } from '@/features/parking-requests/screens/request-list-screen';
+import { RequestListScreen } from '@/features/parking-requests';
 
 export default RequestListScreen;

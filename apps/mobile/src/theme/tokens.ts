@@ -1,5 +1,3 @@
-import type { ParkingStatus } from '@park/shared';
-
 export const colors = {
   background: '#f3f4f6',
   surface: '#ffffff',
@@ -39,11 +37,3 @@ export const fontSize = {
 };
 
 export const MIN_TOUCH_SIZE = 44;
-
-export const statusColors: Record<ParkingStatus, { background: string; text: string }> = {
-  pending: { background: '#fef3c7', text: '#92400e' },
-  approved: { background: '#dbeafe', text: '#1e40af' },
-  checked_in: { background: '#dcfce7', text: '#166534' },
-  rejected: { background: '#fee2e2', text: '#991b1b' },
-  checked_out: { background: '#e5e7eb', text: '#374151' },
-};

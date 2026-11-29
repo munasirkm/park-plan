@@ -7,10 +7,10 @@ import {
   type UpdateStatusInput,
 } from '@park/shared';
 import { useRef, useState } from 'react';
-import { toUserMessage } from '../lib/error-messages';
 import { confirm } from '@/lib/confirm';
-import { ACTION_LABELS } from '../lib/action-labels';
-import { useUpdateStatus } from './use-update-status';
+import { useUpdateStatus } from '../queries/use-update-status';
+import { ACTION_LABELS } from '../utils/action-labels';
+import { toUserMessage } from '../utils/error-messages';
 
 export interface ActionFeedback {
   kind: 'success' | 'error';

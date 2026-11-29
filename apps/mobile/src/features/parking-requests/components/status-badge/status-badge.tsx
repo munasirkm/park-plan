@@ -1,7 +1,6 @@
 import { PARKING_STATUS_LABELS, type ParkingStatus } from '@park/shared';
 import { Text, View } from 'react-native';
-import { statusColors } from '@/theme/tokens';
-import { styles } from './status-badge.styles';
+import { STATUS_PALETTES, styles } from './status-badge.styles';
 
 export interface StatusBadgeProps {
   status: ParkingStatus;
@@ -9,7 +8,7 @@ export interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status, size = 'sm' }: StatusBadgeProps) {
-  const { background, text } = statusColors[status];
+  const { background, text } = STATUS_PALETTES[status];
   const large = size === 'lg';
 
   return (

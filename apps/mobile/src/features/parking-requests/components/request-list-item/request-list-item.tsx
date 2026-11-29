@@ -1,7 +1,7 @@
 import type { ParkingRequest } from '@park/shared';
 import { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { formatDateRange } from '@/lib/format-date';
+import { formatDateRange } from '@/utils/format-date';
 import { StatusBadge } from '../status-badge';
 import { styles } from './request-list-item.styles';
 

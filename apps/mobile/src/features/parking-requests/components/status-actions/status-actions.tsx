@@ -6,7 +6,7 @@ import {
 } from '@park/shared';
 import { View } from 'react-native';
 import { Button } from '@/components/button';
-import { ACTION_LABELS } from '../../lib/action-labels';
+import { ACTION_LABELS } from '../../utils/action-labels';
 import { styles } from './status-actions.styles';
 
 export interface StatusActionsProps {

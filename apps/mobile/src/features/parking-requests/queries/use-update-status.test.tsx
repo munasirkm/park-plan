@@ -2,7 +2,7 @@ import type { ParkingRequest } from '@park/shared';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { ApiError, parkingRequestsApi } from '@/api';
-import { createQueryClientWrapper, createTestQueryClient } from '@/test-utils/query-client';
+import { createQueryClientWrapper, createTestQueryClient } from '@/test-utils/test-query-client';
 import { parkingRequestKeys } from './query-keys';
 import { useUpdateStatus } from './use-update-status';
 

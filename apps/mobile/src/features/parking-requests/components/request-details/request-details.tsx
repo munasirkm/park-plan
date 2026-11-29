@@ -1,7 +1,7 @@
 import { TRUCK_TYPE_LABELS, type ParkingRequest } from '@park/shared';
 import { View } from 'react-native';
 import { FieldRow } from '@/components/field-row';
-import { formatDateTime } from '@/lib/format-date';
+import { formatDateTime } from '@/utils/format-date';
 
 export interface RequestDetailsProps {
   request: ParkingRequest;

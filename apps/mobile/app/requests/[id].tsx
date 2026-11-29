@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { RequestDetailScreen } from '@/features/parking-requests/screens/request-detail-screen';
+import { RequestDetailScreen } from '@/features/parking-requests';
 
 export default function RequestDetailRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();

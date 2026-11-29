@@ -1,19 +1,19 @@
 import type { ParkingRequest } from '@park/shared';
 import { router, Stack } from 'expo-router';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView } from 'react-native';
 import { isApiError } from '@/api';
 import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
 import { ScreenContainer } from '@/components/screen-container';
 import { StateView } from '@/components/state-view';
-import { spacing } from '@/theme/tokens';
-import { RequestDetails } from '../components/request-details';
-import { SpotIdDialog } from '../components/spot-id-dialog';
-import { StatusActions } from '../components/status-actions';
-import { StatusBadge } from '../components/status-badge';
-import { useParkingRequest } from '../hooks/use-parking-request';
-import { toUserMessage } from '../lib/error-messages';
-import { useStatusActionFlow } from '../hooks/use-status-action-flow';
+import { RequestDetails } from '../../components/request-details';
+import { SpotIdDialog } from '../../components/spot-id-dialog';
+import { StatusActions } from '../../components/status-actions';
+import { StatusBadge } from '../../components/status-badge';
+import { useStatusActionFlow } from '../../hooks/use-status-action-flow';
+import { useParkingRequest } from '../../queries/use-parking-request';
+import { toUserMessage } from '../../utils/error-messages';
+import { styles } from './request-detail-screen.styles';
 
 export interface RequestDetailScreenProps {
   id: string;
@@ -76,10 +76,3 @@ function LoadedRequestDetail({ request }: { request: ParkingRequest }) {
     </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.lg,
-    paddingBottom: spacing.xl,
-  },
-});
