@@ -1,7 +1,12 @@
 import { z } from 'zod';
 import type { ParkingStatus } from './enums';
 
-export const ERROR_CODES = ['VALIDATION_ERROR', 'NOT_FOUND', 'INVALID_TRANSITION'] as const;
+export const ERROR_CODES = [
+  'VALIDATION_ERROR',
+  'NOT_FOUND',
+  'INVALID_TRANSITION',
+  'INTERNAL_ERROR',
+] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
 

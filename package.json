@@ -12,6 +12,7 @@
   },
   "scripts": {
     "build:shared": "npm run build -w packages/shared",
+    "dev:api": "npm run start -w @park/api",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
     "format": "prettier --write .",

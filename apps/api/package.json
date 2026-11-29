@@ -3,11 +3,18 @@
   "version": "0.0.0",
   "private": true,
   "description": "Azure Functions API (Node v4 programming model) for parking requests",
+  "main": "dist/src/functions/*.js",
   "scripts": {
+    "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsc -p tsconfig.build.json",
+    "init-settings": "node -e \"const fs=require('fs');if(!fs.existsSync('local.settings.json'))fs.copyFileSync('local.settings.example.json','local.settings.json')\"",
+    "prestart": "npm run build -w @park/shared && npm run build && npm run init-settings",
+    "start": "func start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
+    "@azure/functions": "^4.17.1",
     "@park/shared": "*"
   },
   "devDependencies": {

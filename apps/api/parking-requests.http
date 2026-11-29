@@ -1,0 +1,123 @@
+@requestsUrl = http://localhost:7071/api/parking-requests
+@pendingId = parking_00000000-0000-4000-8000-000000000001
+@checkedOutId = parking_00000000-0000-4000-8000-000000000007
+
+### 200 List all requests
+GET {{requestsUrl}}
+
+### 200 List approved requests
+GET {{requestsUrl}}?status=approved
+
+### 400 Unknown status filter
+GET {{requestsUrl}}?status=parked
+
+### 200 Get one request
+GET {{requestsUrl}}/{{pendingId}}
+
+### 404 Get an unknown request
+GET {{requestsUrl}}/parking_missing
+
+### 201 Create a request
+# @name create
+POST {{requestsUrl}}
+Content-Type: application/json
+
+{
+  "driverName": "Jan Kowalski",
+  "licensePlate": "PO-12345",
+  "truckType": "tanker",
+  "requestedFrom": "2026-12-01T18:00:00Z",
+  "requestedUntil": "2026-12-02T06:00:00Z",
+  "note": "Arriving late",
+  "status": "approved",
+  "parkingSpotId": "Z-99"
+}
+
+### 400 Malformed JSON
+POST {{requestsUrl}}
+Content-Type: application/json
+
+{"driverName":
+
+### 400 Empty body
+POST {{requestsUrl}}
+Content-Type: application/json
+
+### 400 Missing and invalid fields
+POST {{requestsUrl}}
+Content-Type: application/json
+
+{
+  "driverName": "",
+  "truckType": "van",
+  "requestedFrom": "tomorrow"
+}
+
+### 400 requestedUntil not after requestedFrom
+POST {{requestsUrl}}
+Content-Type: application/json
+
+{
+  "driverName": "Jan Kowalski",
+  "licensePlate": "PO-12345",
+  "truckType": "solo",
+  "requestedFrom": "2026-12-01T18:00:00Z",
+  "requestedUntil": "2026-12-01T18:00:00Z"
+}
+
+### 200 Approve the created request
+PATCH {{requestsUrl}}/{{create.response.body.id}}/status
+Content-Type: application/json
+
+{ "status": "approved", "parkingSpotId": "D-01" }
+
+### 200 Check in
+PATCH {{requestsUrl}}/{{create.response.body.id}}/status
+Content-Type: application/json
+
+{ "status": "checked_in" }
+
+### 200 Check out
+PATCH {{requestsUrl}}/{{create.response.body.id}}/status
+Content-Type: application/json
+
+{ "status": "checked_out" }
+
+### 409 Approve a checked_out request without a spot
+PATCH {{requestsUrl}}/{{checkedOutId}}/status
+Content-Type: application/json
+
+{ "status": "approved" }
+
+### 400 Approve without a spot
+PATCH {{requestsUrl}}/{{pendingId}}/status
+Content-Type: application/json
+
+{ "status": "approved" }
+
+### 400 Spot sent with a non-approval transition
+PATCH {{requestsUrl}}/{{pendingId}}/status
+Content-Type: application/json
+
+{ "status": "rejected", "parkingSpotId": "A-01" }
+
+### 400 Unknown status value
+PATCH {{requestsUrl}}/{{pendingId}}/status
+Content-Type: application/json
+
+{ "status": "parked" }
+
+### 404 Change the status of an unknown request
+PATCH {{requestsUrl}}/parking_missing/status
+Content-Type: application/json
+
+{ "status": "rejected" }
+
+### 204 Delete the created request
+DELETE {{requestsUrl}}/{{create.response.body.id}}
+
+### 404 Get the deleted request
+GET {{requestsUrl}}/{{create.response.body.id}}
+
+### 404 Delete an unknown request
+DELETE {{requestsUrl}}/parking_missing
