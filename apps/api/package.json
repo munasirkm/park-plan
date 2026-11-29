@@ -9,7 +9,7 @@
     "build": "tsc -p tsconfig.build.json",
     "init-settings": "node -e \"const fs=require('fs');if(!fs.existsSync('local.settings.json'))fs.copyFileSync('local.settings.example.json','local.settings.json')\"",
     "prestart": "npm run build -w @park/shared && npm run build && npm run init-settings",
-    "start": "func start",
+    "start": "func start --address 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
