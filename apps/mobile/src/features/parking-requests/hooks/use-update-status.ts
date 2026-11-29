@@ -1,7 +1,6 @@
 import type { UpdateStatusInput } from '@park/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { isApiError } from '@/api/errors';
-import { updateParkingRequestStatus } from '@/api/parking-requests';
+import { isApiError, parkingRequestsApi } from '@/api';
 import { parkingRequestKeys } from './query-keys';
 
 export interface UpdateStatusVariables {
@@ -13,7 +12,8 @@ export function useUpdateStatus() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, input }: UpdateStatusVariables) => updateParkingRequestStatus(id, input),
+    mutationFn: ({ id, input }: UpdateStatusVariables) =>
+      parkingRequestsApi.updateStatus(id, input),
     onSuccess: (updated) => {
       queryClient.setQueryData(parkingRequestKeys.detail(updated.id), updated);
       void queryClient.invalidateQueries({ queryKey: parkingRequestKeys.lists() });

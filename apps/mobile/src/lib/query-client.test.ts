@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { ApiError, NetworkError } from './errors';
+import { ApiError, NetworkError } from '@/api';
 import { createQueryClient } from './query-client';
 
 const { queries, mutations } = createQueryClient().getDefaultOptions();

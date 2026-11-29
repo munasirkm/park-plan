@@ -43,6 +43,9 @@
   "jest": {
     "preset": "jest-expo",
     "testTimeout": 60000,
+    "setupFiles": [
+      "<rootDir>/src/test-utils/setup-env.ts"
+    ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",
       "^@park/shared$": "<rootDir>/../../packages/shared/src/index.ts"

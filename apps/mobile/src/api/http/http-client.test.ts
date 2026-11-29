@@ -1,26 +1,29 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { request, REQUEST_TIMEOUT_MS } from './client';
+import { createHttpClient, type FetchFn } from './http-client';
 import { ApiError, NetworkError } from './errors';
-
-jest.mock('@/config/env', () => ({ env: { apiUrl: 'http://api.test/api' } }));
 
 const fakeResponse = (status: number, body = ''): Response =>
   ({ status, ok: status >= 200 && status < 300, text: async () => body }) as Response;
 
-const spyOnFetch = () => jest.spyOn(globalThis, 'fetch');
-let fetchMock: ReturnType<typeof spyOnFetch>;
+const TIMEOUT_MS = 1000;
+
+const fetchMock = jest.fn<FetchFn>();
+const { request } = createHttpClient({
+  baseUrl: 'http://api.test/api/',
+  timeoutMs: TIMEOUT_MS,
+  fetch: fetchMock,
+});
 
 beforeEach(() => {
-  fetchMock = spyOnFetch();
+  fetchMock.mockReset();
 });
 
 afterEach(() => {
-  fetchMock.mockRestore();
   jest.useRealTimers();
 });
 
-describe('request', () => {
-  it('sends a GET to the API base URL and returns the parsed JSON', async () => {
+describe('createHttpClient().request', () => {
+  it('sends a GET to the base URL, minus its trailing slash, and returns the parsed JSON', async () => {
     fetchMock.mockResolvedValue(fakeResponse(200, '[{"id":"parking_1"}]'));
 
     await expect(request('parking-requests')).resolves.toEqual([{ id: 'parking_1' }]);
@@ -87,12 +90,43 @@ describe('request', () => {
     expect(error).toMatchObject({ code: 'INTERNAL_ERROR', httpStatus: status });
   });
 
+  it('encodes query parameters and drops undefined ones', async () => {
+    fetchMock.mockResolvedValue(fakeResponse(200, '[]'));
+
+    await request('parking-requests', { query: { status: 'checked in', note: undefined } });
+
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      'http://api.test/api/parking-requests?status=checked+in',
+    );
+  });
+
+  it('returns the schema output when the body matches', async () => {
+    fetchMock.mockResolvedValue(fakeResponse(200, '{"id":"parking_1"}'));
+    const schema = {
+      safeParse: (value: unknown) => ({ success: true as const, data: { parsed: value } }),
+    };
+
+    await expect(request('parking-requests/x', { schema })).resolves.toEqual({
+      parsed: { id: 'parking_1' },
+    });
+  });
+
+  it('throws a generic ApiError when the body does not match the schema', async () => {
+    fetchMock.mockResolvedValue(fakeResponse(200, '{"id":1}'));
+    const issues = [{ path: ['id'], message: 'Expected string' }];
+    const schema = { safeParse: () => ({ success: false as const, error: issues }) };
+
+    const error = await request('parking-requests/x', { schema }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error).toMatchObject({ code: 'INTERNAL_ERROR', httpStatus: 200, details: issues });
+  });
+
   it('throws a NetworkError when fetch fails', async () => {
     fetchMock.mockRejectedValue(new TypeError('Network request failed'));
     await expect(request('parking-requests')).rejects.toBeInstanceOf(NetworkError);
   });
 
-  it(`throws a NetworkError after ${REQUEST_TIMEOUT_MS} ms without a response`, async () => {
+  it(`throws a NetworkError after ${TIMEOUT_MS} ms without a response`, async () => {
     jest.useFakeTimers();
     fetchMock.mockImplementation(
       (_url, init) =>
@@ -102,7 +136,7 @@ describe('request', () => {
     );
 
     const assertion = expect(request('parking-requests')).rejects.toBeInstanceOf(NetworkError);
-    jest.advanceTimersByTime(REQUEST_TIMEOUT_MS);
+    jest.advanceTimersByTime(TIMEOUT_MS);
     await assertion;
   });
 
@@ -120,5 +154,20 @@ describe('request', () => {
     controller.abort();
 
     await expect(promise).rejects.toBe(cancelled);
+  });
+});
+
+describe('createHttpClient', () => {
+  it('uses the global fetch when none is given', async () => {
+    const globalFetch = jest
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(fakeResponse(200, '{"ok":true}'));
+    try {
+      const client = createHttpClient({ baseUrl: 'http://other.test' });
+      await expect(client.request('health')).resolves.toEqual({ ok: true });
+      expect(globalFetch.mock.calls[0]?.[0]).toBe('http://other.test/health');
+    } finally {
+      globalFetch.mockRestore();
+    }
   });
 });

@@ -1,17 +1,15 @@
 import type { ParkingRequest } from '@park/shared';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { ApiError } from '@/api/errors';
-import { updateParkingRequestStatus } from '@/api/parking-requests';
+import { ApiError, parkingRequestsApi } from '@/api';
 import { confirm } from '@/lib/confirm';
 import { createQueryClientWrapper, createTestQueryClient } from '@/test-utils/query-client';
 import { useStatusActionFlow } from './use-status-action-flow';
 
 jest.mock('@/lib/confirm', () => ({ confirm: jest.fn() }));
-jest.mock('@/api/parking-requests', () => ({ updateParkingRequestStatus: jest.fn() }));
 
 const confirmMock = jest.mocked(confirm);
-const updateMock = jest.mocked(updateParkingRequestStatus);
+const updateMock = jest.spyOn(parkingRequestsApi, 'updateStatus');
 
 const pending: ParkingRequest = {
   id: 'parking_1',
@@ -32,7 +30,7 @@ const renderFlow = async (request: ParkingRequest = pending) => {
 
 beforeEach(() => {
   confirmMock.mockReset();
-  updateMock.mockReset();
+  updateMock.mockReset().mockRejectedValue(new Error('updateStatus was not stubbed'));
 });
 
 describe('useStatusActionFlow', () => {

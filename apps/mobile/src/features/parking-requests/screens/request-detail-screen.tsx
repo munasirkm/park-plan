@@ -1,7 +1,7 @@
 import type { ParkingRequest } from '@park/shared';
 import { router, Stack } from 'expo-router';
 import { ScrollView, StyleSheet } from 'react-native';
-import { isApiError, toUserMessage } from '@/api/errors';
+import { isApiError } from '@/api';
 import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
 import { ScreenContainer } from '@/components/screen-container';
@@ -12,6 +12,7 @@ import { SpotIdDialog } from '../components/spot-id-dialog';
 import { StatusActions } from '../components/status-actions';
 import { StatusBadge } from '../components/status-badge';
 import { useParkingRequest } from '../hooks/use-parking-request';
+import { toUserMessage } from '../lib/error-messages';
 import { useStatusActionFlow } from '../hooks/use-status-action-flow';
 
 export interface RequestDetailScreenProps {

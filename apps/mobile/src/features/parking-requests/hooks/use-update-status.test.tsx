@@ -1,15 +1,12 @@
 import type { ParkingRequest } from '@park/shared';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { ApiError } from '@/api/errors';
-import { updateParkingRequestStatus } from '@/api/parking-requests';
+import { ApiError, parkingRequestsApi } from '@/api';
 import { createQueryClientWrapper, createTestQueryClient } from '@/test-utils/query-client';
 import { parkingRequestKeys } from './query-keys';
 import { useUpdateStatus } from './use-update-status';
 
-jest.mock('@/api/parking-requests', () => ({ updateParkingRequestStatus: jest.fn() }));
-
-const updateMock = jest.mocked(updateParkingRequestStatus);
+const updateMock = jest.spyOn(parkingRequestsApi, 'updateStatus');
 
 const approved: ParkingRequest = {
   id: 'parking_1',
@@ -32,7 +29,7 @@ async function renderUseUpdateStatus() {
 }
 
 beforeEach(() => {
-  updateMock.mockReset();
+  updateMock.mockReset().mockRejectedValue(new Error('updateStatus was not stubbed'));
 });
 
 describe('useUpdateStatus', () => {

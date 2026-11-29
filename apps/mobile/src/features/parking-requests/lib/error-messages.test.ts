@@ -1,21 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
-import { ApiError, NetworkError, toUserMessage } from './errors';
-
-describe('ApiError.fromBody', () => {
-  it('copies the code, message and details from the standard error body', () => {
-    const error = ApiError.fromBody(
-      { error: { code: 'NOT_FOUND', message: 'Missing', details: { id: 'x' } } },
-      404,
-    );
-    expect(error).toBeInstanceOf(ApiError);
-    expect(error).toMatchObject({
-      code: 'NOT_FOUND',
-      message: 'Missing',
-      httpStatus: 404,
-      details: { id: 'x' },
-    });
-  });
-});
+import { ApiError, NetworkError } from '@/api';
+import { toUserMessage } from './error-messages';
 
 describe('toUserMessage', () => {
   it('explains a network error', () => {
