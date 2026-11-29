@@ -1,6 +1,6 @@
 import { PARKING_STATUS_LABELS, PARKING_STATUSES, type ParkingStatus } from '@park/shared';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { colors, fontSize, radius, spacing } from '@/theme/tokens';
+import { Pressable, ScrollView, Text } from 'react-native';
+import { styles } from './status-filter.styles';
 
 export interface StatusFilterProps {
   value?: ParkingStatus | undefined;
@@ -37,33 +37,3 @@ export function StatusFilter({ value, onChange }: StatusFilterProps) {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  scroll: {
-    flexGrow: 0,
-  },
-  chips: {
-    gap: spacing.sm,
-  },
-  chip: {
-    minHeight: 40,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.lg,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  chipSelected: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primary,
-  },
-  label: {
-    color: colors.text,
-    fontSize: fontSize.md,
-  },
-  labelSelected: {
-    color: colors.onPrimary,
-    fontWeight: '600',
-  },
-});

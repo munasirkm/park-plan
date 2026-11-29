@@ -1,8 +1,8 @@
 import type { ParkingRequest } from '@park/shared';
-import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 import { StateView } from '@/components/state-view';
-import { colors, radius } from '@/theme/tokens';
-import { RequestListItem } from './request-list-item';
+import { RequestListItem } from '../request-list-item';
+import { styles } from './request-list.styles';
 
 export interface RequestListProps {
   requests: ParkingRequest[];
@@ -36,20 +36,3 @@ export function RequestList({
 function Separator() {
   return <View style={styles.separator} />;
 }
-
-const styles = StyleSheet.create({
-  list: {
-    flex: 1,
-  },
-  content: {
-    overflow: 'hidden',
-    borderRadius: radius.md,
-  },
-  emptyContent: {
-    flexGrow: 1,
-  },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.border,
-  },
-});

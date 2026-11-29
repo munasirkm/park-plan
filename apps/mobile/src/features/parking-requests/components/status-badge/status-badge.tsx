@@ -1,6 +1,7 @@
 import { PARKING_STATUS_LABELS, type ParkingStatus } from '@park/shared';
-import { StyleSheet, Text, View } from 'react-native';
-import { fontSize, radius, spacing, statusColors } from '@/theme/tokens';
+import { Text, View } from 'react-native';
+import { statusColors } from '@/theme/tokens';
+import { styles } from './status-badge.styles';
 
 export interface StatusBadgeProps {
   status: ParkingStatus;
@@ -19,24 +20,3 @@ export function StatusBadge({ status, size = 'sm' }: StatusBadgeProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  badge: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs / 2,
-    borderRadius: radius.pill,
-  },
-  badgeLarge: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-  },
-  label: {
-    fontSize: fontSize.sm,
-    fontWeight: '600',
-  },
-  labelLarge: {
-    fontSize: fontSize.xl,
-    fontWeight: '700',
-  },
-});

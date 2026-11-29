@@ -4,10 +4,10 @@ import {
   requiresConfirmation,
   type ParkingStatus,
 } from '@park/shared';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Button } from '@/components/button';
-import { spacing } from '@/theme/tokens';
-import { ACTION_LABELS } from '../lib/action-labels';
+import { ACTION_LABELS } from '../../lib/action-labels';
+import { styles } from './status-actions.styles';
 
 export interface StatusActionsProps {
   status: ParkingStatus;
@@ -34,11 +34,3 @@ export function StatusActions({ status, onAction, disabled = false }: StatusActi
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.md,
-  },
-});

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { colors, fontSize, spacing } from '@/theme/tokens';
-import { Button } from './button';
+import { ActivityIndicator, Text, View } from 'react-native';
+import { Button } from '@/components/button';
+import { colors } from '@/theme/tokens';
+import { styles } from './state-view.styles';
 
 export interface StateViewProps {
   variant: 'loading' | 'empty' | 'error';
@@ -28,18 +29,3 @@ export function StateView({ variant, message, onRetry, children }: StateViewProp
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.md,
-    padding: spacing.xl,
-  },
-  message: {
-    color: colors.textMuted,
-    fontSize: fontSize.md,
-    textAlign: 'center',
-  },
-});

@@ -1,9 +1,9 @@
 import type { ParkingRequest } from '@park/shared';
 import { memo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { formatDateRange } from '@/lib/format-date';
-import { colors, fontSize, spacing } from '@/theme/tokens';
-import { StatusBadge } from './status-badge';
+import { StatusBadge } from '../status-badge';
+import { styles } from './request-list-item.styles';
 
 export interface RequestListItemProps {
   request: ParkingRequest;
@@ -30,34 +30,4 @@ export const RequestListItem = memo(function RequestListItem({
       <StatusBadge status={request.status} />
     </Pressable>
   );
-});
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.lg,
-    backgroundColor: colors.surface,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  text: {
-    flex: 1,
-    gap: spacing.xs / 2,
-  },
-  driver: {
-    color: colors.text,
-    fontSize: fontSize.lg,
-    fontWeight: '600',
-  },
-  plate: {
-    color: colors.text,
-    fontSize: fontSize.md,
-  },
-  time: {
-    color: colors.textMuted,
-    fontSize: fontSize.sm,
-  },
 });

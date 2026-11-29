@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fontSize, radius, spacing } from '@/theme/tokens';
+import { Pressable, Text, View } from 'react-native';
+import { spacing } from '@/theme/tokens';
+import { PALETTES, styles } from './banner.styles';
 
 export const SUCCESS_BANNER_MS = 4000;
 
@@ -9,11 +10,6 @@ export interface BannerProps {
   message: string;
   onDismiss: () => void;
 }
-
-const PALETTES = {
-  success: { background: colors.successBackground, text: colors.successText },
-  error: { background: colors.errorBackground, text: colors.errorText },
-};
 
 export function Banner({ kind, message, onDismiss }: BannerProps) {
   const dismiss = useEffectEvent(onDismiss);
@@ -38,21 +34,3 @@ export function Banner({ kind, message, onDismiss }: BannerProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  banner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.md,
-    borderRadius: radius.md,
-  },
-  message: {
-    flex: 1,
-    fontSize: fontSize.md,
-  },
-  dismiss: {
-    fontSize: fontSize.lg,
-    fontWeight: '600',
-  },
-});
