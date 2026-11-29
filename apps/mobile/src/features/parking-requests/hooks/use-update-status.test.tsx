@@ -1,10 +1,9 @@
 import type { ParkingRequest } from '@park/shared';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import type { ReactNode } from 'react';
 import { ApiError } from '@/api/errors';
 import { updateParkingRequestStatus } from '@/api/parking-requests';
+import { createQueryClientWrapper, createTestQueryClient } from '@/test-utils/query-client';
 import { parkingRequestKeys } from './query-keys';
 import { useUpdateStatus } from './use-update-status';
 
@@ -24,14 +23,11 @@ const approved: ParkingRequest = {
 };
 
 async function renderUseUpdateStatus() {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { gcTime: Infinity }, mutations: { gcTime: Infinity } },
-  });
+  const queryClient = createTestQueryClient();
   const invalidate = jest.spyOn(queryClient, 'invalidateQueries');
-  const wrapper = ({ children }: { children: ReactNode }) => (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
-  const { result } = await renderHook(() => useUpdateStatus(), { wrapper });
+  const { result } = await renderHook(() => useUpdateStatus(), {
+    wrapper: createQueryClientWrapper(queryClient),
+  });
   return { result, queryClient, invalidate };
 }
 

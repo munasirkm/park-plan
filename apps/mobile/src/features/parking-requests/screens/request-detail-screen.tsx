@@ -1,47 +1,84 @@
-import { PARKING_STATUS_LABELS, TRUCK_TYPE_LABELS } from '@park/shared';
-import { Stack } from 'expo-router';
-import { ActivityIndicator, Button, StyleSheet, Text, View } from 'react-native';
-import { toUserMessage } from '@/api/errors';
-import { formatDateRange } from '@/lib/format-date';
+import type { ParkingRequest } from '@park/shared';
+import { router, Stack } from 'expo-router';
+import { ScrollView, StyleSheet } from 'react-native';
+import { isApiError, toUserMessage } from '@/api/errors';
+import { Banner } from '@/components/banner';
+import { Button } from '@/components/button';
+import { ScreenContainer } from '@/components/screen-container';
+import { StateView } from '@/components/state-view';
+import { spacing } from '@/theme/tokens';
+import { RequestDetails } from '../components/request-details';
+import { SpotIdDialog } from '../components/spot-id-dialog';
+import { StatusActions } from '../components/status-actions';
+import { StatusBadge } from '../components/status-badge';
 import { useParkingRequest } from '../hooks/use-parking-request';
+import { useStatusActionFlow } from '../hooks/use-status-action-flow';
 
 export interface RequestDetailScreenProps {
   id: string;
 }
 
-export function RequestDetailScreen({ id }: RequestDetailScreenProps) {
-  const { data, error, isPending, refetch } = useParkingRequest(id);
+const backToList = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-  if (isPending) {
+export function RequestDetailScreen({ id }: RequestDetailScreenProps) {
+  const { data, error, refetch } = useParkingRequest(id);
+
+  if (isApiError(error, 'NOT_FOUND')) {
     return (
-      <View style={styles.centered}>
-        <ActivityIndicator />
-      </View>
+      <ScreenContainer>
+        <StateView variant="empty" message={toUserMessage(error)}>
+          <Button label="Back to list" variant="secondary" onPress={backToList} />
+        </StateView>
+      </ScreenContainer>
     );
   }
 
-  if (error && !data) {
-    return (
-      <View style={styles.centered}>
-        <Text>{toUserMessage(error)}</Text>
-        <Button title="Retry" onPress={() => void refetch()} />
-      </View>
-    );
+  if (data) {
+    return <LoadedRequestDetail request={data} />;
   }
 
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={{ title: data.licensePlate }} />
-      <Text style={styles.title}>{data.driverName}</Text>
-      <Text>{TRUCK_TYPE_LABELS[data.truckType]}</Text>
-      <Text>{formatDateRange(data.requestedFrom, data.requestedUntil)}</Text>
-      <Text>{PARKING_STATUS_LABELS[data.status]}</Text>
-    </View>
+    <ScreenContainer>
+      {error ? (
+        <StateView variant="error" message={toUserMessage(error)} onRetry={() => void refetch()} />
+      ) : (
+        <StateView variant="loading" />
+      )}
+    </ScreenContainer>
+  );
+}
+
+function LoadedRequestDetail({ request }: { request: ParkingRequest }) {
+  const flow = useStatusActionFlow(request);
+
+  return (
+    <ScreenContainer>
+      <Stack.Screen options={{ title: request.licensePlate }} />
+      <ScrollView contentContainerStyle={styles.content}>
+        {flow.feedback && (
+          <Banner
+            kind={flow.feedback.kind}
+            message={flow.feedback.message}
+            onDismiss={flow.dismissFeedback}
+          />
+        )}
+        <StatusBadge status={request.status} size="lg" />
+        <RequestDetails request={request} />
+        <StatusActions status={request.status} onAction={flow.start} disabled={flow.isUpdating} />
+      </ScrollView>
+      <SpotIdDialog
+        visible={flow.isSpotDialogOpen}
+        submitting={flow.isUpdating}
+        onSubmit={flow.submitSpot}
+        onCancel={flow.cancel}
+      />
+    </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  centered: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16 },
-  container: { padding: 16, gap: 8 },
-  title: { fontSize: 18, fontWeight: '600' },
+  content: {
+    gap: spacing.lg,
+    paddingBottom: spacing.xl,
+  },
 });

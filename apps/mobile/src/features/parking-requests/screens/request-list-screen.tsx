@@ -1,63 +1,62 @@
-import { PARKING_STATUS_LABELS } from '@park/shared';
-import { router } from 'expo-router';
-import {
-  ActivityIndicator,
-  Button,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { PARKING_STATUS_LABELS, type ParkingStatus } from '@park/shared';
+import { router, Stack } from 'expo-router';
+import { useState, type ReactNode } from 'react';
 import { toUserMessage } from '@/api/errors';
-import { formatDateRange } from '@/lib/format-date';
+import { Banner } from '@/components/banner';
+import { Button } from '@/components/button';
+import { ScreenContainer } from '@/components/screen-container';
+import { StateView } from '@/components/state-view';
+import { RequestList } from '../components/request-list';
+import { StatusFilter } from '../components/status-filter';
 import { useParkingRequests } from '../hooks/use-parking-requests';
 
+const openRequest = (id: string) => router.push({ pathname: '/requests/[id]', params: { id } });
+
+const emptyMessageFor = (status: ParkingStatus | undefined) =>
+  status ? `No ${PARKING_STATUS_LABELS[status].toLowerCase()} requests` : 'No parking requests';
+
 export function RequestListScreen() {
-  const { data, error, isPending, refetch } = useParkingRequests();
+  const [status, setStatus] = useState<ParkingStatus | undefined>();
+  const [dismissedError, setDismissedError] = useState<Error | null>(null);
+  const { data, error, isRefetching, refetch } = useParkingRequests(status);
+  const refresh = () => void refetch();
+  const refreshError = data && error !== dismissedError ? error : null;
 
-  if (isPending) {
-    return (
-      <View style={styles.centered}>
-        <ActivityIndicator />
-      </View>
+  let content: ReactNode;
+  if (data) {
+    content = (
+      <RequestList
+        requests={data}
+        onSelect={openRequest}
+        refreshing={isRefetching}
+        onRefresh={refresh}
+        emptyMessage={emptyMessageFor(status)}
+      />
     );
-  }
-
-  if (error && !data) {
-    return (
-      <View style={styles.centered}>
-        <Text>{toUserMessage(error)}</Text>
-        <Button title="Retry" onPress={() => void refetch()} />
-      </View>
-    );
+  } else if (error) {
+    content = <StateView variant="error" message={toUserMessage(error)} onRetry={refresh} />;
+  } else {
+    content = <StateView variant="loading" />;
   }
 
   return (
-    <FlatList
-      data={data}
-      keyExtractor={(request) => request.id}
-      renderItem={({ item }) => (
-        <Pressable
-          accessibilityRole="button"
-          style={styles.row}
-          onPress={() => router.push({ pathname: '/requests/[id]', params: { id: item.id } })}
-        >
-          <Text style={styles.title}>
-            {item.driverName} · {item.licensePlate}
-          </Text>
-          <Text>
-            {formatDateRange(item.requestedFrom, item.requestedUntil)} ·{' '}
-            {PARKING_STATUS_LABELS[item.status]}
-          </Text>
-        </Pressable>
+    <ScreenContainer>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Button label="Refresh" variant="secondary" loading={isRefetching} onPress={refresh} />
+          ),
+        }}
+      />
+      {refreshError && (
+        <Banner
+          kind="error"
+          message={toUserMessage(refreshError)}
+          onDismiss={() => setDismissedError(refreshError)}
+        />
       )}
-    />
+      <StatusFilter value={status} onChange={setStatus} />
+      {content}
+    </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  centered: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16 },
-  row: { padding: 16, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#ccc' },
-  title: { fontWeight: '600', marginBottom: 4 },
-});

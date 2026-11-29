@@ -31,6 +31,9 @@ export class NetworkError extends Error {
   }
 }
 
+export const isApiError = (error: unknown, code: ErrorCode): error is ApiError =>
+  error instanceof ApiError && error.code === code;
+
 const isParkingStatus = (value: unknown): value is ParkingStatus =>
   (PARKING_STATUSES as readonly unknown[]).includes(value);
 

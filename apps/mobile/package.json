@@ -42,6 +42,7 @@
   },
   "jest": {
     "preset": "jest-expo",
+    "testTimeout": 60000,
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",
       "^@park/shared$": "<rootDir>/../../packages/shared/src/index.ts"

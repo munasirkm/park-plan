@@ -1,6 +1,6 @@
 import type { UpdateStatusInput } from '@park/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@/api/errors';
+import { isApiError } from '@/api/errors';
 import { updateParkingRequestStatus } from '@/api/parking-requests';
 import { parkingRequestKeys } from './query-keys';
 
@@ -19,10 +19,7 @@ export function useUpdateStatus() {
       void queryClient.invalidateQueries({ queryKey: parkingRequestKeys.lists() });
     },
     onError: (error, { id }) => {
-      if (
-        error instanceof ApiError &&
-        (error.code === 'INVALID_TRANSITION' || error.code === 'NOT_FOUND')
-      ) {
+      if (isApiError(error, 'INVALID_TRANSITION') || isApiError(error, 'NOT_FOUND')) {
         void queryClient.invalidateQueries({ queryKey: parkingRequestKeys.detail(id) });
         void queryClient.invalidateQueries({ queryKey: parkingRequestKeys.lists() });
       }
