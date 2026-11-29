@@ -11,7 +11,8 @@
     "prestart": "npm run build -w @park/shared && npm run build && npm run init-settings",
     "start": "func start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@azure/functions": "^4.17.1",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
     "vitest": "^5.1.2"
   }
 }

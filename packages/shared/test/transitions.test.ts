@@ -17,7 +17,11 @@ const ALLOWED = new Set([
 ]);
 
 const pairs = PARKING_STATUSES.flatMap((from) =>
-  PARKING_STATUSES.map((to) => ({ from, to, allowed: ALLOWED.has(`${from}->${to}`) })),
+  PARKING_STATUSES.map((to) => ({
+    from,
+    to,
+    result: ALLOWED.has(`${from}->${to}`) ? 'allowed' : 'rejected',
+  })),
 );
 
 describe('canTransition', () => {
@@ -25,9 +29,16 @@ describe('canTransition', () => {
     expect(pairs).toHaveLength(25);
   });
 
-  it.each(pairs)('$from -> $to is allowed: $allowed', ({ from, to, allowed }) => {
-    expect(canTransition(from, to)).toBe(allowed);
+  it.each(pairs)('$from -> $to is $result', ({ from, to, result }) => {
+    expect(canTransition(from, to)).toBe(result === 'allowed');
   });
+
+  it.each(['rejected', 'checked_out'] as const)(
+    'allows no change from the final status %s',
+    (from) => {
+      expect(PARKING_STATUSES.filter((to) => canTransition(from, to))).toEqual([]);
+    },
+  );
 });
 
 describe('getAllowedTransitions', () => {
