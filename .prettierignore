@@ -3,6 +3,9 @@
 # Written by npm
 package-lock.json
 
+# Written by Expo CLI
+expo-env.d.ts
+
 # Hand-written planning docs; keep their table layout as authored
 Implementation Plan.md
 Truck Parking Requests Product Specification.md

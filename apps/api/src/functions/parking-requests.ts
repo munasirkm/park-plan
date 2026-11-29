@@ -1,9 +1,10 @@
 import { app } from '@azure/functions';
+import { parkingRequestRoutes } from '@park/shared';
 import { parkingRequestHandlers as handlers } from '../composition-root';
 
-const route = 'parking-requests';
-const item = `${route}/{id}`;
-const status = `${item}/status`;
+const route = parkingRequestRoutes.list;
+const item = parkingRequestRoutes.item('{id}');
+const status = parkingRequestRoutes.status('{id}');
 
 app.http('listParkingRequests', {
   methods: ['GET'],
