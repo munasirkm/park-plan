@@ -6,9 +6,9 @@ import {
 } from '@azure/functions';
 import { isApiErrorBody, type ErrorCode, type ParkingRequest } from '@park/shared';
 import { expect } from 'vitest';
-import { createParkingRequestHandlers } from '../../src/handlers/parking-request-handlers';
-import { InMemoryParkingRequestRepository } from '../../src/repositories/in-memory-parking-request-repository';
-import { ParkingRequestService } from '../../src/services/parking-request-service';
+import { createParkingRequestHandlers } from '../../src/handlers/parking-request-handler/parking-request-handlers';
+import { InMemoryParkingRequestRepository } from '../../src/repositories/parking-request-repository/in-memory-parking-request-repository';
+import { ParkingRequestService } from '../../src/services/parking-request-service/parking-request-service';
 
 const BASE_URL = 'http://localhost:7071/api/parking-requests';
 

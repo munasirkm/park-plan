@@ -1,7 +1,7 @@
 import { HttpRequest, InvocationContext } from '@azure/functions';
 import { describe, expect, it } from 'vitest';
-import { apiDocsHandlers as handlers } from '../src/handlers/api-docs-handlers';
-import { openApiDocument } from '../src/openapi/openapi-document';
+import { apiDocHandlers as handlers } from '../src/handlers/api-doc-handler/api-doc-handlers';
+import { openApiDocument } from '../src/core/openapi/openapi-document';
 
 const context = new InvocationContext({ functionName: 'test' });
 

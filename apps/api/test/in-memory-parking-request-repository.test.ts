@@ -1,6 +1,6 @@
 import type { ParkingRequest } from '@park/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { InMemoryParkingRequestRepository } from '../src/repositories/in-memory-parking-request-repository';
+import { InMemoryParkingRequestRepository } from '../src/repositories/parking-request-repository/in-memory-parking-request-repository';
 
 const makeRequest = (overrides: Partial<ParkingRequest> = {}): ParkingRequest => ({
   id: 'parking_1',

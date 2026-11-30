@@ -1,7 +1,7 @@
 import type { HttpRequest } from '@azure/functions';
-import { parseJsonBody } from '../http/parse-json-body';
-import { withErrorHandling } from '../http/with-error-handling';
-import type { ParkingRequestService } from '../services/parking-request-service';
+import { parseJsonBody } from '../../core/http/parse-json-body';
+import { withErrorHandling } from '../../core/http/with-error-handling';
+import type { ParkingRequestService } from '../../services/parking-request-service/parking-request-service';
 
 const routeId = (request: HttpRequest): string => request.params.id ?? '';
 

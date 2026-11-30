@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { withErrorHandling } from '../src/http/with-error-handling';
+import { withErrorHandling } from '../src/core/http/with-error-handling';
 import { makeRecord, validBody } from './support/fixtures';
 import { createTestApi, expectApiError, makeRequest, type TestApi } from './support/test-api';
 

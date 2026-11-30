@@ -8,8 +8,8 @@ import {
   validateDateRange,
   type ParkingRequest,
 } from '@park/shared';
-import type { ParkingRequestRepository } from '../repositories/parking-request-repository';
-import { invalidTransition, notFound, validationError } from './app-error';
+import type { ParkingRequestRepository } from '../../repositories/parking-request-repository/parking-request-repository';
+import { invalidTransition, notFound, validationError } from '../../core/http/app-error';
 
 export type IdGenerator = () => string;
 

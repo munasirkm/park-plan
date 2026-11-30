@@ -1,5 +1,5 @@
 import type { HttpRequest } from '@azure/functions';
-import { validationError } from '../services/app-error';
+import { validationError } from './app-error';
 
 export async function parseJsonBody(request: HttpRequest): Promise<unknown> {
   const text = await request.text();

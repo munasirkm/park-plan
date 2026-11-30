@@ -1,6 +1,6 @@
 import type { HttpRequest, HttpResponseInit, InvocationContext } from '@azure/functions';
 import type { ApiErrorBody, ErrorCode } from '@park/shared';
-import { AppError } from '../services/app-error';
+import { AppError } from './app-error';
 
 export type HttpHandler = (
   request: HttpRequest,

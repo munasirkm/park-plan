@@ -1,8 +1,8 @@
 import { PARKING_STATUSES, type ErrorCode, type ParkingRequest } from '@park/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { InMemoryParkingRequestRepository } from '../src/repositories/in-memory-parking-request-repository';
-import { AppError } from '../src/services/app-error';
-import { ParkingRequestService } from '../src/services/parking-request-service';
+import { InMemoryParkingRequestRepository } from '../src/repositories/parking-request-repository/in-memory-parking-request-repository';
+import { AppError } from '../src/core/http/app-error';
+import { ParkingRequestService } from '../src/services/parking-request-service/parking-request-service';
 import { makeRecord, validBody } from './support/fixtures';
 
 async function expectAppError(

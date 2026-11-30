@@ -2,7 +2,7 @@ import type { HttpFunctionOptions } from '@azure/functions';
 import { PARKING_STATUSES } from '@park/shared';
 import { describe, expect, it, vi } from 'vitest';
 import '../src/functions/parking-requests';
-import { openApiDocument } from '../src/openapi/openapi-document';
+import { openApiDocument } from '../src/core/openapi/openapi-document';
 import { REQUIRED_FIELDS } from './support/fixtures';
 
 const registrations = vi.hoisted((): [string, HttpFunctionOptions][] => []);

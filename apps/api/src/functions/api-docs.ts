@@ -1,26 +1,26 @@
 import { app } from '@azure/functions';
-import {
-  apiDocsHandlers as handlers,
-  apiDocsRoutes as routes,
-} from '../handlers/api-docs-handlers';
+import { handlers } from '../handlers';
+import { apiDocRoutes as routes } from '../handlers/api-doc-handler/api-doc-handlers';
+
+const { apiDocs } = handlers;
 
 app.http('openApiDocument', {
   methods: ['GET'],
   route: routes.document,
   authLevel: 'anonymous',
-  handler: handlers.openApiDocument,
+  handler: apiDocs.openApiDocument,
 });
 
 app.http('swaggerUi', {
   methods: ['GET'],
   route: routes.ui,
   authLevel: 'anonymous',
-  handler: handlers.swaggerUi,
+  handler: apiDocs.swaggerUi,
 });
 
 app.http('swaggerUiAsset', {
   methods: ['GET'],
   route: routes.asset,
   authLevel: 'anonymous',
-  handler: handlers.swaggerUiAsset,
+  handler: apiDocs.swaggerUiAsset,
 });

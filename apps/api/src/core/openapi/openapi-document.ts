@@ -1,67 +1,32 @@
-import {
-  extendZodWithOpenApi,
-  OpenApiGeneratorV3,
-  OpenAPIRegistry,
-  type ResponseConfig,
-} from '@asteasolutions/zod-to-openapi';
+import { OpenApiGeneratorV3 } from '@asteasolutions/zod-to-openapi';
 import {
   createParkingRequestSchema,
-  ERROR_CODES,
-  formatZodIssues,
   isFinal,
   listQuerySchema,
   PARKING_STATUSES,
   parkingRequestRoutes,
-  parkingRequestSchema,
-  parkingStatusSchema,
   TRANSITIONS,
   updateStatusSchema,
   validateDateRange,
-  type ApiErrorBody,
-  type CreateParkingRequestInput,
-  type FieldIssue,
-  type InvalidTransitionDetails,
-  type ParkingRequest,
-  type ParkingStatus,
-  type UpdateStatusInput,
 } from '@park/shared';
 import { z } from 'zod';
-import { createSeedData } from '../repositories/seed-data';
-import { invalidTransition, notFound, validationError, type AppError } from '../services/app-error';
-
-extendZodWithOpenApi(z);
+import { invalidTransition, notFound, validationError } from '../http/app-error';
+import {
+  createExample,
+  createParkingRequest,
+  errorResponse,
+  issuesFor,
+  json,
+  parkingRequest,
+  registry,
+  seedExample,
+  statusExamples,
+  updateStatus,
+} from './openapi-schemas';
 
 export const API_BASE_PATH = '/api';
 
 const TAG = 'Parking requests';
-
-const seed = createSeedData();
-const seedExample = (status: ParkingStatus): ParkingRequest => {
-  const record = seed.find((request) => request.status === status);
-  if (!record) {
-    throw new Error(`Seed data has no ${status} request`);
-  }
-  return record;
-};
-
-const createExample: CreateParkingRequestInput = {
-  driverName: 'Jan Kowalski',
-  licensePlate: 'PO-12345',
-  truckType: 'tanker',
-  requestedFrom: '2026-12-01T18:00:00.000Z',
-  requestedUntil: '2026-12-02T06:00:00.000Z',
-  note: 'Arriving late',
-};
-
-const statusExamples: Record<string, { summary: string; value: UpdateStatusInput }> = {
-  approve: {
-    summary: 'Approve and assign a spot',
-    value: { status: 'approved', parkingSpotId: 'D-01' },
-  },
-  reject: { summary: 'Reject', value: { status: 'rejected' } },
-  checkIn: { summary: 'Check in', value: { status: 'checked_in' } },
-  checkOut: { summary: 'Check out', value: { status: 'checked_out' } },
-};
 
 const code = (value: string) => `\`${value}\``;
 
@@ -77,75 +42,6 @@ const statusDescription = [
   '',
   'Checks run in this order: body (400), request exists (404), transition allowed (409), then the `parkingSpotId` rule (400).',
 ].join('\n');
-
-const registry = new OpenAPIRegistry();
-
-const parkingRequest = registry.register(
-  'ParkingRequest',
-  parkingRequestSchema.openapi({ example: seedExample('approved') }),
-);
-
-const createParkingRequest = registry.register(
-  'CreateParkingRequest',
-  createParkingRequestSchema.openapi({ example: createExample }),
-);
-
-const updateStatus = registry.register('UpdateParkingRequestStatus', updateStatusSchema);
-
-const fieldIssue = registry.register(
-  'FieldIssue',
-  z.object({ field: z.string(), message: z.string() }) satisfies z.ZodType<FieldIssue>,
-);
-
-const invalidTransitionDetails = registry.register(
-  'InvalidTransitionDetails',
-  z.object({
-    currentStatus: parkingStatusSchema,
-    allowedTransitions: z.array(parkingStatusSchema),
-  }) satisfies z.ZodType<InvalidTransitionDetails>,
-);
-
-const apiError = registry.register(
-  'ApiError',
-  z.object({
-    error: z.object({
-      code: z.enum(ERROR_CODES),
-      message: z.string(),
-      details: z
-        .union([z.array(fieldIssue), invalidTransitionDetails])
-        .optional()
-        .openapi({
-          description:
-            'Field issues for VALIDATION_ERROR, or the current status and allowed transitions for INVALID_TRANSITION.',
-        }),
-    }),
-  }) satisfies z.ZodType<ApiErrorBody>,
-);
-
-const json = (schema: z.ZodTypeAny) => ({ 'application/json': { schema } });
-
-const issuesFor = (schema: z.ZodTypeAny, input: unknown): FieldIssue[] => {
-  const result = schema.safeParse(input);
-  return result.success ? [] : formatZodIssues(result.error);
-};
-
-const errorResponse = (
-  description: string,
-  examples: Record<string, AppError>,
-): ResponseConfig => ({
-  description,
-  content: {
-    'application/json': {
-      schema: apiError,
-      examples: Object.fromEntries(
-        Object.entries(examples).map(([name, { code, message, details }]) => [
-          name,
-          { summary: message, value: { error: { code, message, details } } },
-        ]),
-      ),
-    },
-  },
-});
 
 const notFoundResponse = errorResponse('No parking request has this id', {
   notFound: notFound('parking_missing'),

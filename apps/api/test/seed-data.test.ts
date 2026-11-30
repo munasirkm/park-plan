@@ -1,6 +1,6 @@
 import { PARKING_STATUSES, TRUCK_TYPES, parkingRequestSchema } from '@park/shared';
 import { describe, expect, it } from 'vitest';
-import { createSeedData } from '../src/repositories/seed-data';
+import { createSeedData } from '../src/repositories/parking-request-repository/seed-data';
 
 const HOUR = 60 * 60 * 1000;
 const NOW = new Date('2026-11-29T10:30:00Z');
