@@ -2,6 +2,8 @@
 
 A working prototype for parking operators to review truck parking requests and manage approval, check-in, and check-out. The project is an npm monorepo containing an Azure Functions API, an Expo app, and a shared TypeScript contract.
 
+<img src="docs/demo.gif" alt="Demo of the parking requests mobile app" width="300" />
+
 ## Installation and setup
 
 Prerequisites:
