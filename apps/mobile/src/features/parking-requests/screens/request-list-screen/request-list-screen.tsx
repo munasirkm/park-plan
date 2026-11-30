@@ -1,8 +1,7 @@
 import { PARKING_STATUS_LABELS, type ParkingStatus } from '@park/shared';
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Banner } from '@/components/banner';
-import { Button } from '@/components/button';
 import { ScreenContainer } from '@/components/screen-container';
 import { StateView } from '@/components/state-view';
 import { RequestList } from '../../components/request-list';
@@ -41,13 +40,6 @@ export function RequestListScreen() {
 
   return (
     <ScreenContainer>
-      <Stack.Screen
-        options={{
-          headerRight: () => (
-            <Button label="Refresh" variant="secondary" loading={isRefetching} onPress={refresh} />
-          ),
-        }}
-      />
       {refreshError && (
         <Banner
           kind="error"
