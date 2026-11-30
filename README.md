@@ -34,8 +34,10 @@ npm run dev:api
 npm run dev:mobile
 ```
 
+The API data is stored in memory and resets when the API restarts. The API sample requests are available in `apps/api/parking-requests.http`
 
-The API data is stored in memory and resets when the API restarts. The API sample requests are available in `apps/api/parking-requests.http`.
+
+Interactive API documentation (Swagger UI) is available at http://localhost:7071/api/docs while the API is running.
 
 ## Architecture overview
 
@@ -51,8 +53,6 @@ park-plan/
 - **Shared package:** A single source of truth for data shapes and status-transition rules, so the API and app cannot drift apart.
 - **API:** Handlers validate incoming JSON, the service owns the business rules, and repositories isolate storage. Errors use one consistent shape with matching HTTP status codes.
 - **Mobile:** Screens stay free of data access; TanStack Query owns server state.
-
-
 
 ## Assumptions and trade-offs
 
@@ -74,6 +74,7 @@ park-plan/
 - **Request creation in the app:** Add a mobile form that reuses the shared Zod schemas for validation.
 - **Search and pagination:** Search by truck or driver, and page the request list as volume grows.
 - **AI assistant:** Help operators triage pending requests, for example by summarising the queue or flagging likely overstays.
+
 ## Note on AI use
 
 Claude Code was used to help generate and refine the implementation. Architecture and implementation decisions were reviewed through testing and manual changes.
