@@ -25,7 +25,6 @@ Configure the mobile app by copying `apps/mobile/.env.example` to `apps/mobile/.
 - Android emulator: `http://10.0.2.2:7071/api`
 - Expo Go on a phone: `http://<computer-LAN-IP>:7071/api`
 
-The API can generate `apps/api/local.settings.json` from the example settings when it starts.
 
 ## Running the application
 
